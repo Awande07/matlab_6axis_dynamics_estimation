@@ -10,6 +10,7 @@ function dyn = robotDynamicsParams()
 %     .jointLimits - 6x2 joint limits [min max] (rad)
 %     .linkLengths - 6x1 approximate link lengths (m)
 %     .jointNames  - 1x6 cell of joint names
+%     .damping     - 6x1 joint damping coefficients (N·m·s/rad)
 %
 %   Sources:
 %     - DH table, joint limits, mass, CoM: from the old project's robotParams()
@@ -81,6 +82,15 @@ end
 % ---- Gravity (world frame) ----
 gravity = [0; 0; -9.81];
 
+% ---- Joint damping (viscous friction, N·m·s/rad) ----
+% Realistic values for a small/medium industrial arm.
+% Higher for base/shoulder (larger joints), lower for wrist.
+damping = [2.0;   % joint1: base rotation
+    2.0;   % joint2: shoulder
+    1.5;   % joint3: elbow
+    0.5;   % joint4: wrist1
+    0.3;   % joint5: wrist2
+    0.2];  % joint6: tool roll
 % ---- Pack ----
 dyn.mass        = mass;
 dyn.com         = com;
@@ -90,4 +100,5 @@ dyn.dh          = dh;
 dyn.jointLimits = jointLimits;
 dyn.linkLengths = L;
 dyn.jointNames  = jointNames;
+dyn.damping = damping;
 end

@@ -26,6 +26,7 @@ end
 M = massMatrix(q, dyn);
 C = coriolisMatrix(q, qd, dyn);
 G = gravityVector(q, dyn);
+D = diag(dyn.damping);
 
-qdd = M \ (tau - C * qd - G);
+qdd = M \ (tau - C * qd - G - D * qd);
 end
